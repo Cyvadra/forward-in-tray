@@ -1,0 +1,32 @@
+[package]
+name = "forward-in-tray"
+version = "0.1.0"
+description = "Windows 和 macOS 的轻量 SSH 端口转发工具"
+authors = ["Cyvadra"]
+edition = "2021"
+
+[lib]
+name = "forward_in_tray_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+aes-gcm = "0.10"
+anyhow = "1"
+base64 = "0.22"
+rand = "0.8"
+russh = "0.62"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "net", "rt-multi-thread", "sync", "time", "io-util"] }
+tokio-util = "0.7"
+
+[dev-dependencies]
+tempfile = "3"

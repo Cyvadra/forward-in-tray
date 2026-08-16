@@ -1,0 +1,37 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Forward in Tray",
+  "version": "0.1.0",
+  "identifier": "io.github.cyvadra.forward-in-tray",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "端口转发设置",
+        "width": 900,
+        "height": 600,
+        "minWidth": 520,
+        "minHeight": 520,
+        "center": true,
+        "visible": false,
+        "focus": true,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["dmg", "nsis"],
+    "category": "Utility",
+    "shortDescription": "SSH 端口转发托盘工具"
+  }
+}
